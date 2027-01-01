@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { createProjectSchema, updateProjectSchema } from "./project.schema.js";
 import { ProjectService } from "./project.service.js";
+import { z } from "zod";
 
 export class ProjectController {
   constructor(private readonly projectService: ProjectService) {}
@@ -32,7 +33,15 @@ export class ProjectController {
 
   getProjectById = async (req: Request, res: Response) => {
     const { id } = req.params;
-    const project = await this.projectService.getProjectById(id as string);
+    const result = z.uuid().safeParse(id);
+
+    if (!result.success) {
+      return res.status(400).json({
+        message: "Invalid Project ID",
+      });
+    }
+
+    const project = await this.projectService.getProjectById(result.data);
     res.status(200).json({
       message: "Project fetched successfully.",
       data: project,
@@ -41,14 +50,22 @@ export class ProjectController {
 
   deleteProjectById = async (req: Request, res: Response) => {
     const { id } = req.params;
-    await this.projectService.deleteProjectById(id as string);
+    const result = z.uuid().safeParse(id);
+    if (!result.success) {
+      return res.status(400).json({
+        message: "Invalid Project ID",
+      });
+    }
+
+    await this.projectService.deleteProjectById(result.data);
     res.status(200).json({
       message: "Project deleted successfully.",
     });
   };
 
-  updateProject = async (req: Request, res: Response) => {
+  updateProjectById = async (req: Request, res: Response) => {
     const { id } = req.params;
+
     const result = updateProjectSchema.safeParse(req.body);
 
     if (!result.success) {
@@ -58,7 +75,7 @@ export class ProjectController {
       });
     }
 
-    const updated = await this.projectService.updateProject(
+    const updated = await this.projectService.updateProjectById(
       id as string,
       result.data,
     );

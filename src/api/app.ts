@@ -1,5 +1,7 @@
 import express from "express";
 import projectRoutes from "../modules/projects/project.routes.js";
+import deploymentRoutes from "../modules/deployments/deployment.routes.js";
+
 import { errorMiddleWare } from "./middlewares/error.middleware.js";
 const app = express();
 
@@ -14,6 +16,7 @@ app.get("/health", (_req, res) => {
 });
 
 app.use("/projects", projectRoutes);
+app.use("/deployments", deploymentRoutes);
 
 app.use(errorMiddleWare);
 

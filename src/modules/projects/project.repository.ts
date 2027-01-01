@@ -43,7 +43,7 @@ export class ProjectRepository {
     return result;
   }
 
-  async getProject(id: string): Promise<Project | undefined> {
+  async getProjectById(id: string): Promise<Project | undefined> {
     const [project] = await db
       .select()
       .from(projects)
@@ -51,7 +51,7 @@ export class ProjectRepository {
     return project;
   }
 
-  async deleteProject(id: string): Promise<boolean> {
+  async deleteProjectById(id: string): Promise<boolean> {
     const deleted = await db
       .delete(projects)
       .where(eq(projects.id, id))
@@ -60,7 +60,7 @@ export class ProjectRepository {
     return deleted.length > 0;
   }
 
-  async updateProject(
+  async updateProjectById(
     id: string,
     data: UpdateProjectInput,
   ): Promise<Project | undefined> {

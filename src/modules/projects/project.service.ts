@@ -17,7 +17,7 @@ export class ProjectService {
   }
 
   async getProjectById(id: string) {
-    const project = await this.projectRepository.getProject(id);
+    const project = await this.projectRepository.getProjectById(id);
     if (!project) {
       throw new AppError("Project not found.", 404);
     }
@@ -25,14 +25,14 @@ export class ProjectService {
   }
 
   async deleteProjectById(id: string) {
-    const deleted = await this.projectRepository.deleteProject(id);
+    const deleted = await this.projectRepository.deleteProjectById(id);
     if (!deleted) {
       throw new AppError("Project not found.", 404);
     }
   }
 
-  async updateProject(id: string, data: UpdateProjectInput) {
-    const updated = await this.projectRepository.updateProject(id, data);
+  async updateProjectById(id: string, data: UpdateProjectInput) {
+    const updated = await this.projectRepository.updateProjectById(id, data);
 
     if (!updated) {
       throw new AppError("Project not found", 404);
