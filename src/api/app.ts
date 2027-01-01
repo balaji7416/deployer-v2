@@ -1,5 +1,6 @@
 import express from "express";
-
+import projectRoutes from "../modules/projects/project.routes.js";
+import { errorMiddleWare } from "./middlewares/error.middleware.js";
 const app = express();
 
 app.disable("x-powered-by");
@@ -11,5 +12,9 @@ app.get("/health", (_req, res) => {
     status: "ok",
   });
 });
+
+app.use("/projects", projectRoutes);
+
+app.use(errorMiddleWare);
 
 export default app;
